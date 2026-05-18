@@ -1,0 +1,64 @@
+{
+  "tabs": [
+    {
+      "id": "colleges",
+      "label": "What we offer For Colleges",
+      "tagline": "For Colleges",
+      "heading": "Enhance Learning and Career Outcomes",
+      "description": "We collaborate with 20+ colleges to bridge the gap between academic learning and industry expectations through structured, outcome-driven training programs.",
+      "image": "/ramco6.png",
+      "services": [
+        {
+          "icon": "graduation",
+          "title": "Technical Training",
+          "description": "Hands-on training in C, C++, Java, Full Stack, DSA, Cloud, Data Analytics, and AI."
+        },
+        {
+          "icon": "code",
+          "title": "Curriculum Integration",
+          "description": "Industry-relevant training integrated with academic curriculum for continuous skill development."
+        },
+        {
+          "icon": "briefcase",
+          "title": "Placement Preparation",
+          "description": "Company-oriented training including aptitude, coding assessments, and interview preparation."
+        },
+        {
+          "icon": "hiring",
+          "title": "Training to Deployment",
+          "description": "Train, assess, hire, and deploy students into real-time projects and partner organizations."
+        }
+      ]
+    },
+    {
+      "id": "corporates",
+      "label": "What we offer For Companies",
+      "tagline": "For Companies",
+      "heading": "Enhance Workforce Capability",
+      "description": "We partner with organizations to build skilled teams, improve technical capabilities, and support scalable business growth.",
+      "image": "/hind2.png",
+      "services": [
+        {
+          "icon": "training",
+          "title": "Corporate Training",
+          "description": "Customized technical training programs tailored to company requirements and technology stacks."
+        },
+        {
+          "icon": "certificate",
+          "title": "Fresher Deployment",
+          "description": "Train and deploy fresh talent based on project-specific business needs."
+        },
+        {
+          "icon": "csr",
+          "title": "Technical Hiring Support",
+          "description": "Hire pre-trained, assessment-ready candidates to reduce hiring time and improve quality."
+        },
+        {
+          "icon": "briefcase",
+          "title": "Workforce Upskilling",
+          "description": "Project-driven learning solutions to improve productivity and adapt to emerging technologies."
+        }
+      ]
+    }
+  ]
+}

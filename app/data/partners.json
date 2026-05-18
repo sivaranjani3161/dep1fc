@@ -1,0 +1,29 @@
+{
+  "heading": "Institutions We Have Partnered With",
+  "description": "Trusted by leading organizations committed to shaping the future of tech talent.",
+  "partners": [
+    { "name": "Hindustan Engineering", "logo": null },
+    { "name": "Jaishri Ram", "logo": null },
+    { "name": "Ramco Institute of Technology", "logo": null },
+    { "name": "PSG Arts", "logo": null },
+    { "name": "KSR College of Technology", "logo": null },
+    { "name": "Velalar Engineering", "logo": null },
+    { "name": "Nehru", "logo": null },
+    { "name": "Sri Eshwar", "logo": null },
+    { "name": "KIOT - Knowledge Institute - Salem", "logo": null },
+    { "name": "Sona", "logo": null },
+    { "name": "Akshaya Engineering", "logo": null },
+    { "name": "K. Ramakrishna", "logo": null },
+    { "name": "Kumaraswamy College", "logo": null },
+    { "name": "KIT - Kalaignar Karunanidhi Institute of Technology", "logo": null },
+    { "name": "NGP", "logo": null },
+    { "name": "AVS Engineering & AVS Tech", "logo": null },
+    { "name": "PSR", "logo": null },
+    { "name": "Dhanalakshmi Srinivasan - Trichy", "logo": null },
+    { "name": "Shanmuga", "logo": null },
+    { "name": "Sunstone", "logo": null },
+    { "name": "Xavier", "logo": null },
+    { "name": "Jain University - Bangalore", "logo": null },
+    { "name": "Dr. Mahalingam College of Engineering ", "logo": null }
+  ]
+}

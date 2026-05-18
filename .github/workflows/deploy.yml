@@ -1,0 +1,79 @@
+name: Deploy
+
+on:
+  push:
+    branches: [release]
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout (for metadata)
+        uses: actions/checkout@v4
+
+      - name: Setup SSH agent
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.DEPLOY_SSH_KEY }}
+
+      - name: Add server to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan -p "${{ vars.DEPLOY_SSH_PORT }}" -H "${{ vars.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Deploy via PM2 on server
+        env:
+          DEPLOY_HOST: ${{ vars.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ vars.DEPLOY_USER }}
+          DEPLOY_SSH_PORT: ${{ vars.DEPLOY_SSH_PORT }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH }}
+          GITHUB_SHA: ${{ github.sha }}
+        run: |
+          ssh -p "$DEPLOY_SSH_PORT" "$DEPLOY_USER@$DEPLOY_HOST" \
+            "DEPLOY_PATH='$DEPLOY_PATH' GITHUB_SHA='$GITHUB_SHA' bash -s" <<'EOF'
+          set -euo pipefail
+          trap 'echo "Deployment failed near line $LINENO"' ERR
+
+          cd "$DEPLOY_PATH"
+
+          git fetch --all --prune
+
+          LAST_DEPLOY_FILE=".pm2-last-successful-sha"
+          TARGET_REF="$GITHUB_SHA"
+          echo "Deploy requested. Target ref: $TARGET_REF"
+
+          git checkout release
+          git reset --hard "$TARGET_REF"
+
+          # Prepend common Node install locations to PATH without sourcing nvm
+          NVM_LATEST_NODE="$HOME/.nvm/versions/node/$(ls "$HOME/.nvm/versions/node" 2>/dev/null | sort -V | tail -1)"
+          export PATH="$NVM_LATEST_NODE/bin:/usr/local/bin:/usr/bin:$PATH"
+
+          if ! command -v npm >/dev/null 2>&1; then
+            echo "npm not found. Checked PATH: $PATH"
+            exit 1
+          fi
+          echo "Using node $(node -v), npm $(npm -v)"
+
+          npm ci
+          npm run build
+
+          if ! command -v pm2 >/dev/null 2>&1; then
+            echo "pm2 not found. Install PM2 globally for DEPLOY_USER."
+            exit 1
+          fi
+
+          pm2 startOrReload ecosystem.config.json --update-env
+          pm2 save
+
+          git rev-parse HEAD > "$LAST_DEPLOY_FILE"
+          echo "Deployment complete at $(cat "$LAST_DEPLOY_FILE")"
+          EOF
+
