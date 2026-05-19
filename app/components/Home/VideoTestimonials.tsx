@@ -2,14 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState, useCallback } from "react";
+import { IMAGE_QUALITY } from "@/app/lib/image-config";
 
-const videos = [
-  "/vid1.png",
-  "/vid2.png",
-  "/vid3.png",
-  "/vid1.png",
-  "/vid2.png",
-];
+const baseVideos = ["/vid1.webp", "/vid2.webp", "/vid3.webp"];
+const videos = [...baseVideos, ...baseVideos];
 
 const CARD_HALF = { base: 130, sm: 170, md: 230 };
 
@@ -21,15 +17,11 @@ function getCardHalf(): number {
 
 export default function VideoTestimonials() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const activeRef    = useRef(1);
+  const activeRef = useRef(1);
   const scrollingRef = useRef(false);
 
   const [active, _setActive] = useState(1);
-  const [padPx,  setPadPx]   = useState(0);
-
-  // Controls whether scale/opacity transition is ON.
-  // Starts false so the initial paint has no animated flash.
-  // Turns true after first scroll-snap settles.
+  const [padPx, setPadPx] = useState(0);
   const [transitionReady, setTransitionReady] = useState(false);
 
   const setActive = (i: number) => {
@@ -48,10 +40,11 @@ export default function VideoTestimonials() {
     const scrollTo =
       target.offsetLeft - el.offsetWidth / 2 + target.offsetWidth / 2;
     el.scrollTo({ left: scrollTo, behavior: "smooth" });
-    setTimeout(() => { scrollingRef.current = false; }, 420);
+    setTimeout(() => {
+      scrollingRef.current = false;
+    }, 420);
   }, []);
 
-  // After mount: set padding, snap to card 1, enable transitions after settle
   useEffect(() => {
     const update = () => {
       const half = getCardHalf();
@@ -70,8 +63,6 @@ export default function VideoTestimonials() {
     update();
     window.addEventListener("resize", update);
 
-    // Enable transitions only after initial position is settled
-    // so there's no animated flash on first paint
     const t = setTimeout(() => setTransitionReady(true), 50);
 
     return () => {
@@ -80,17 +71,22 @@ export default function VideoTestimonials() {
     };
   }, []);
 
-  // Sync active card with scroll
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
     const onScroll = () => {
       const cards = Array.from(el.children) as HTMLElement[];
       const viewCenter = el.scrollLeft + el.offsetWidth / 2;
-      let closest = 0, minDist = Infinity;
+      let closest = 0;
+      let minDist = Infinity;
       cards.forEach((card, i) => {
-        const dist = Math.abs(card.offsetLeft + card.offsetWidth / 2 - viewCenter);
-        if (dist < minDist) { minDist = dist; closest = i; }
+        const dist = Math.abs(
+          card.offsetLeft + card.offsetWidth / 2 - viewCenter
+        );
+        if (dist < minDist) {
+          minDist = dist;
+          closest = i;
+        }
       });
       setActive(closest);
     };
@@ -98,8 +94,13 @@ export default function VideoTestimonials() {
     return () => el.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handlePrev = () => { if (activeRef.current > 0) scrollToCard(activeRef.current - 1); };
-  const handleNext = () => { if (activeRef.current < videos.length - 1) scrollToCard(activeRef.current + 1); };
+  const handlePrev = () => {
+    if (activeRef.current > 0) scrollToCard(activeRef.current - 1);
+  };
+  const handleNext = () => {
+    if (activeRef.current < videos.length - 1)
+      scrollToCard(activeRef.current + 1);
+  };
 
   const canPrev = active > 0;
   const canNext = active < videos.length - 1;
@@ -107,8 +108,6 @@ export default function VideoTestimonials() {
 
   return (
     <section className="py-[50px] md:py-[80px] bg-[#FDFDFD]">
-
-      {/* Heading */}
       <div className="text-center px-4">
         <h2 className="text-[24px] sm:text-[32px] md:text-[54px] text-[#2E2E2E]">
           Checkout our{" "}
@@ -120,8 +119,6 @@ export default function VideoTestimonials() {
       </div>
 
       <div className="relative mt-[30px] md:mt-[40px]">
-
-        {/* LEFT BUTTON */}
         <button
           onClick={handlePrev}
           disabled={!canPrev}
@@ -137,12 +134,16 @@ export default function VideoTestimonials() {
           ].join(" ")}
         >
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none">
-            <path d="M8 1.5L2 8L8 14.5" stroke="white" strokeWidth="2.2"
-              strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M8 1.5L2 8L8 14.5"
+              stroke="white"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
 
-        {/* RIGHT BUTTON */}
         <button
           onClick={handleNext}
           disabled={!canNext}
@@ -158,16 +159,24 @@ export default function VideoTestimonials() {
           ].join(" ")}
         >
           <svg width="10" height="16" viewBox="0 0 10 16" fill="none">
-            <path d="M2 1.5L8 8L2 14.5" stroke="white" strokeWidth="2.2"
-              strokeLinecap="round" strokeLinejoin="round" />
+            <path
+              d="M2 1.5L8 8L2 14.5"
+              stroke="white"
+              strokeWidth="2.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
           </svg>
         </button>
 
-        {/* Scrollable strip */}
         <div
           ref={containerRef}
           className="flex items-center gap-[12px] sm:gap-[16px] md:gap-[20px] overflow-x-auto snap-x snap-mandatory"
-          style={{ scrollbarWidth: "none", paddingLeft: sidePad, paddingRight: sidePad }}
+          style={{
+            scrollbarWidth: "none",
+            paddingLeft: sidePad,
+            paddingRight: sidePad,
+          }}
         >
           {videos.map((video, i) => {
             const isActive = i === active;
@@ -186,41 +195,46 @@ export default function VideoTestimonials() {
                 <div
                   className={[
                     "w-full h-full rounded-[12px] overflow-hidden origin-center",
-                    // Only add transition AFTER initial position is settled
-                    transitionReady ? "transition-all duration-300 ease-out" : "",
+                    transitionReady
+                      ? "transition-all duration-300 ease-out"
+                      : "",
                     isActive
                       ? "scale-100 opacity-100 shadow-xl"
                       : "scale-[0.88] opacity-55",
                   ].join(" ")}
                 >
-                 <div className="relative w-full h-full group">
-  <Image
-    src={video}
-    alt={`Testimonial ${i + 1}`}
-    fill
-    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-    className="object-cover"
-    draggable={false}
-    loading={isActive ? "eager" : "lazy"}
-    fetchPriority={isActive ? "high" : "low"}
-    decoding="async"
-  />
-                    
+                  <div className="relative w-full h-full group">
+                    <Image
+                      src={video}
+                      alt={`Testimonial ${(i % baseVideos.length) + 1}`}
+                      fill
+                      sizes="(max-width: 640px) 260px, (max-width: 768px) 340px, 460px"
+                      className="object-cover"
+                      draggable={false}
+                      loading={isActive ? "eager" : "lazy"}
+                      fetchPriority={isActive ? "high" : "low"}
+                      decoding="async"
+                      quality={IMAGE_QUALITY}
+                    />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="
-                        w-[38px] h-[38px] sm:w-[48px] sm:h-[48px] md:w-[60px] md:h-[60px]
-                        bg-white/90 backdrop-blur-sm rounded-full shadow-md
-                        flex items-center justify-center
-                        transition-transform duration-200 group-hover:scale-110
-                      ">
-                        <div className="
-                          w-0 h-0
-                          border-l-[10px] sm:border-l-[12px] md:border-l-[14px]
-                          border-l-[#00B8C6]
-                          border-y-[6px] sm:border-y-[8px] md:border-y-[9px]
-                          border-y-transparent
-                          ml-[2px] sm:ml-[3px]
-                        " />
+                      <div
+                        className="
+                          w-[38px] h-[38px] sm:w-[48px] sm:h-[48px] md:w-[60px] md:h-[60px]
+                          bg-white/90 backdrop-blur-sm rounded-full shadow-md
+                          flex items-center justify-center
+                          transition-transform duration-200 group-hover:scale-110
+                        "
+                      >
+                        <div
+                          className="
+                            w-0 h-0
+                            border-l-[10px] sm:border-l-[12px] md:border-l-[14px]
+                            border-l-[#00B8C6]
+                            border-y-[6px] sm:border-y-[8px] md:border-y-[9px]
+                            border-y-transparent
+                            ml-[2px] sm:ml-[3px]
+                          "
+                        />
                       </div>
                     </div>
                   </div>
@@ -229,26 +243,23 @@ export default function VideoTestimonials() {
             );
           })}
         </div>
-
       </div>
 
-      {/* Dots */}
       <div className="mt-[16px] md:mt-[20px] flex justify-center gap-[8px]">
-        {videos.map((_, i) => (
+        {baseVideos.map((_, i) => (
           <button
             key={i}
             onClick={() => scrollToCard(i)}
             aria-label={`Go to slide ${i + 1}`}
             className={[
               "h-[6px] rounded-full transition-all duration-300 cursor-pointer",
-              i === active
+              i === active % baseVideos.length
                 ? "w-[24px] md:w-[28px] bg-[#00B8C6]"
                 : "w-[6px] bg-gray-300 hover:bg-gray-400",
             ].join(" ")}
           />
         ))}
       </div>
-
     </section>
   );
 }

@@ -5,7 +5,7 @@ import aboutData from "@/app/data/about.json";
 
 export default function Abouthero() {
   return (
-    <section className="bg-[#FDFDFD] py-[40px] md:py-[112px] px-4">
+<section className="bg-[#FDFDFD] pt-[40px] pb-[20px] md:pt-[112px] md:pb-[40px] px-4">
 
       <div className="max-w-[1100px] mx-auto flex flex-col items-center text-center">
 

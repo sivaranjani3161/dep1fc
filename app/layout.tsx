@@ -1,7 +1,14 @@
+import type { Viewport } from "next";
 import "./globals.css";
 import { Urbanist } from "next/font/google";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+};
 
 const urbanist = Urbanist({
   subsets: ["latin"],

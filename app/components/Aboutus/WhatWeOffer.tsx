@@ -64,7 +64,7 @@ export default function WhatWeOffer() {
   const tab = offerData.tabs.find((t) => t.id === activeTab) ?? offerData.tabs[0];
 
   return (
-    <section className="w-full bg-[#f8fffe] py-10 sm:py-14 lg:py-18 overflow-hidden">
+<section className="w-full bg-[#f8fffe] pt-4 sm:pt-6 lg:pt-8 pb-16 sm:pb-20 lg:pb-24 overflow-hidden">
       <div className="max-w-[1180px] mx-auto px-4 sm:px-6 lg:px-8">
 {/* Mobile-only heading */}
 <h2 className="text-center text-[16px] font-extrabold text-[#1a1a1a] tracking-tight mb-4 sm:hidden">

@@ -5,7 +5,7 @@ import data from "@/app/data/about-feature.json";
 
 export default function StatsSection() {
   return (
-    <section className="bg-[#00B8C6] py-[60px] md:py-[90px]">
+<section className="bg-[#00B8C6] pt-[80px] pb-[60px] md:pt-[110px] md:pb-[90px]">
 
       <div className="w-full max-w-[900px] md:max-w-[1000px] lg:max-w-[1200px] mx-auto px-6 sm:px-10 md:px-16 lg:px-16">
 

@@ -6,6 +6,7 @@ import { collageData } from "@/app/data/collageData";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
 import Image from "next/image";
+import { COLLAGE_TILE_SIZES, IMAGE_QUALITY } from "@/app/lib/image-config";
 
 export default function CollageGrid() {
   const [index, setIndex] = useState<number | null>(null);
@@ -48,7 +49,8 @@ export default function CollageGrid() {
                   src={item.image}
                   alt="Gallery image"
                   fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                  sizes={COLLAGE_TILE_SIZES}
+                  quality={IMAGE_QUALITY}
                   className="object-cover"
                 />
               </div>
@@ -68,7 +70,8 @@ export default function CollageGrid() {
                 src={item.image}
                 alt="Gallery image"
                 fill
-                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                sizes={COLLAGE_TILE_SIZES}
+                quality={IMAGE_QUALITY}
                 className="object-cover"
               />
             </div>
@@ -107,7 +110,8 @@ export default function CollageGrid() {
                       src={big.image}
                       alt="Gallery image"
                       fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      sizes={COLLAGE_TILE_SIZES}
+                      quality={IMAGE_QUALITY}
                       className="object-cover"
                     />
                   </div>
@@ -124,7 +128,8 @@ export default function CollageGrid() {
                         src={big.image}
                         alt="Gallery image"
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes={COLLAGE_TILE_SIZES}
+                        quality={IMAGE_QUALITY}
                         className="object-cover"
                       />
                     </div>
@@ -141,7 +146,8 @@ export default function CollageGrid() {
                             src={small1.image}
                             alt="Gallery image"
                             fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            sizes={COLLAGE_TILE_SIZES}
+                            quality={IMAGE_QUALITY}
                             className="object-cover"
                           />
                         </div>
@@ -158,7 +164,8 @@ export default function CollageGrid() {
                             src={small2.image}
                             alt="Gallery image"
                             fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                            sizes={COLLAGE_TILE_SIZES}
+                            quality={IMAGE_QUALITY}
                             className="object-cover"
                           />
                         </div>

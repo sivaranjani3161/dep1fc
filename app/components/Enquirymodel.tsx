@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useState, useEffect } from "react";
 import type { ContactFormData } from "@/app/types/contact";
+import { useScrollLock } from "@/app/hooks/useScrollLock";
 
 interface EnquiryModalProps {
   isOpen: boolean;
@@ -21,17 +22,7 @@ export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
   const [errors, setErrors] = useState<Partial<Record<keyof ContactFormData, string>>>({});
   const [popup, setPopup] = useState<"success" | "error" | null>(null);
 
-  // Lock body scroll when modal is open
-  useEffect(() => {
-    if (isOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
+  useScrollLock(isOpen || popup !== null);
 
   // Close on Escape key
   useEffect(() => {
@@ -118,16 +109,22 @@ export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
 
       {/* OVERLAY */}
       <div
-        className="enquiry-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 py-6"
+        className="enquiry-overlay fixed inset-0 z-[100] flex items-center justify-center bg-black/50 px-4 py-6 overscroll-none"
         onClick={(e) => {
           if (e.target === e.currentTarget) handleClose();
         }}
+        onTouchMove={(e) => {
+          if (e.target === e.currentTarget) e.preventDefault();
+        }}
       >
         {/* MODAL BOX */}
-        <div className="enquiry-modal relative w-full max-w-[480px] bg-white rounded-2xl shadow-2xl max-h-[90vh] overflow-y-auto">
+        <div
+          className="enquiry-modal relative w-full max-w-[480px] bg-white rounded-2xl shadow-2xl max-h-[90vh] flex flex-col overflow-hidden"
+          onClick={(e) => e.stopPropagation()}
+        >
 
           {/* HEADER */}
-          <div className="sticky top-0 bg-white z-10 px-6 pt-6 pb-4 border-b border-gray-100">
+          <div className="shrink-0 bg-white px-6 pt-6 pb-4 border-b border-gray-100">
             <button
               onClick={handleClose}
               className="absolute top-4 right-4 w-8 h-8 flex items-center justify-center rounded-full text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition"
@@ -147,7 +144,7 @@ export default function EnquiryModal({ isOpen, onClose }: EnquiryModalProps) {
           </div>
 
           {/* FORM BODY */}
-          <div className="px-6 py-5 flex flex-col gap-[12px]">
+          <div className="flex-1 overflow-y-auto overscroll-contain px-6 py-5 flex flex-col gap-[12px]">
 
             {fields.map((field) => (
               <div key={field.key}>

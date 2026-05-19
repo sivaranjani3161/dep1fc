@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { useEffect, useState } from "react";
 import { FiArrowLeft, FiArrowRight } from "react-icons/fi";
+import { FULL_WIDTH_SIZES, IMAGE_QUALITY } from "@/app/lib/image-config";
 
 interface Props {
   images: string[];
@@ -37,7 +38,9 @@ export default function EventCarousel({ images }: Props) {
   src={images[index]}
   alt="carousel"
   fill
-  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+  sizes={FULL_WIDTH_SIZES}
+  quality={IMAGE_QUALITY}
+  priority
   className="object-cover transition duration-500"
 />
 

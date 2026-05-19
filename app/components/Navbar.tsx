@@ -6,7 +6,8 @@ import navData from "@/app/data/navbar.json";
 import type { NavbarData, NavLink, DropdownItem } from "@/app/types/navbar";
 import { usePathname } from "next/navigation";
 import { useRouter } from "next/navigation";
-import EnquiryModal from "@/app/components/Enquirymodel"; 
+import EnquiryModal from "@/app/components/Enquirymodel";
+import { useScrollLock } from "@/app/hooks/useScrollLock";
 
 const data = navData as NavbarData;
 
@@ -18,6 +19,8 @@ export default function Navbar() {
   const pathname = usePathname();
   const router = useRouter();
   const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useScrollLock(open);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -41,7 +44,15 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="w-full bg-white sticky top-0 z-50">
+      {/* Spacer keeps layout stable when header is fixed on mobile menu open */}
+      {open && <div className="md:hidden h-[65px] shrink-0" aria-hidden />}
+
+      <header
+        className={`
+          w-full bg-white z-50
+          ${open ? "fixed top-0 left-0 right-0 md:sticky" : "sticky top-0"}
+        `}
+      >
         <div className="max-w-[1180px] mx-auto px-6 lg:px-8 flex items-center justify-between h-[65px]">
 
           <Image
@@ -181,17 +192,14 @@ export default function Navbar() {
         </div>
       </header>
 
-      {/* MOBILE MENU */}
+      {/* MOBILE MENU — compact panel under header; background scroll locked via useScrollLock */}
       {open && (
-        <>
           <div
-            className="fixed top-[65px] inset-x-0 bottom-0 z-40 bg-black/20 md:hidden"
-            onClick={() => setOpen(false)}
-          />
-          <div className="
+            className="
             fixed top-[65px] left-0 right-0 z-40 md:hidden
             bg-white px-5 pt-3 pb-6 flex flex-col gap-[4px]
-          ">
+          "
+          >
             {data.links.map((link, index) => {
               const linkTyped = link as NavLink;
               const hasDropdown = Array.isArray(linkTyped.dropdown) && linkTyped.dropdown.length > 0;
@@ -280,7 +288,6 @@ export default function Navbar() {
               {data.cta.label}
             </button>
           </div>
-        </>
       )}
 
       {/* ENQUIRY MODAL */}

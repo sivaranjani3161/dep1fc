@@ -41,16 +41,18 @@ export default function ApproachSection() {
 
       {/* ================= MOBILE ================= */}
       <div className="mt-[40px] md:hidden flex justify-center px-4">
-<div className="flex items-start gap-[16px] w-full max-w-[360px]">
+        <div className="flex items-start gap-[16px] w-full max-w-[360px]">
+
           {/* LEFT CIRCLES */}
           <div className="flex flex-col items-center gap-[20px] relative">
             {circles.map((text, i) => (
-<div key={i} className="flex items-center gap-[10px] w-[110px]">
-                {/* CIRCLE */}
+              <div key={i} className="flex items-center gap-[10px] w-[110px]">
+
+                {/* CIRCLE — shrink-0 prevents flex from squeezing it on click */}
                 <div
                   onClick={() => setActive(i)}
                   className={`
-                    w-[70px] h-[70px]
+                    w-[70px] h-[70px] shrink-0
                     rounded-full flex items-center justify-center
                     text-[11px] text-center px-2 cursor-pointer
                     ${
@@ -63,18 +65,18 @@ export default function ApproachSection() {
                   {text}
                 </div>
 
-        {active === i && (
-  <div className="w-[40px] flex items-center justify-center md:hidden">
-<Image
-  src="/arrow-step.png"
-  alt="arrow"
-  width={16}
-  height={32}
-  style={{ width: "100%", height: "auto" }}
-  className="w-[16px] sm:w-[18px] md:w-[20px]"
-/>
-</div>
-)}
+                {active === i && (
+                  <div className="w-[40px] flex items-center justify-center md:hidden">
+                    <Image
+                      src="/arrow-step.png"
+                      alt="arrow"
+                      width={16}
+                      height={32}
+                      style={{ width: "100%", height: "auto" }}
+                      className="w-[16px] sm:w-[18px] md:w-[20px]"
+                    />
+                  </div>
+                )}
 
               </div>
             ))}
@@ -82,22 +84,20 @@ export default function ApproachSection() {
 
           {/* RIGHT CONTENT */}
           <div className="flex-1 flex">
-<div className="
-  border border-[#BABABA] rounded-[12px]
-  px-[14px] py-[16px]
-  bg-white text-left
-  w-full
-
-  /* 🔥 MOBILE HEIGHT FIX */
-  min-h-[260px] sm:min-h-[280px]
-
-  flex flex-col justify-center gap-[10px]
-">             {steps.map((item, idx) => (
-<div key={idx} className="space-y-[2px]">                  <h3 className="text-[14px] font-semibold">{item.title}</h3>
+            <div className="
+              border border-[#BABABA] rounded-[12px]
+              px-[14px] py-[16px]
+              bg-white text-left
+              w-full
+              min-h-[260px] sm:min-h-[280px]
+              flex flex-col justify-center gap-[10px]
+            ">
+              {steps.map((item, idx) => (
+                <div key={idx} className="space-y-[2px]">
+                  <h3 className="text-[14px] font-semibold">{item.title}</h3>
                   <p className="text-[12px] text-[#464646]">{item.desc}</p>
                 </div>
               ))}
-
             </div>
           </div>
 
@@ -107,15 +107,15 @@ export default function ApproachSection() {
       {/* ================= TABLET + DESKTOP ================= */}
       <div className="relative mt-[80px] hidden md:flex flex-col items-center">
 
-        {/* HORIZONTAL LINE (BEHIND CIRCLES - FIXED POSITION) */}
-{/* HORIZONTAL LINE (BEHIND CIRCLES - FIXED POSITION) */}
-<div className="
-  absolute 
-  top-[55px] lg:top-[72px]
-  left-1/2 -translate-x-1/2 
-  w-[85%] max-w-[1100px] 
-  border-t border-[#BABABA]
-" />
+        {/* HORIZONTAL LINE (BEHIND CIRCLES) */}
+        <div className="
+          absolute
+          top-[55px] lg:top-[72px]
+          left-1/2 -translate-x-1/2
+          w-[85%] max-w-[1100px]
+          border-t border-[#BABABA]
+        " />
+
         {/* CIRCLES */}
         <div className="flex gap-[80px] lg:gap-[140px] justify-center relative z-10">
           {circles.map((text, i) => (
@@ -139,16 +139,16 @@ export default function ApproachSection() {
                 {text}
               </div>
 
-              {/* CONNECT TO RECTANGLE */}
+              {/* CONNECTOR LINE — mt-0 and h-[75px] ensures it touches the box */}
               {active === i && (
-                <div className="mt-[10px] w-[2px] h-[65px] bg-[#BABABA]" />
+                <div className="mt-0 w-[2px] h-[75px] bg-[#BABABA]" />
               )}
             </div>
           ))}
         </div>
 
-        {/* CONTENT */}
-        <div className="mt-[0px] w-full flex justify-center px-4">
+        {/* CONTENT — mt-[-1px] pulls box up flush against the connector line */}
+        <div className="mt-[-1px] w-full flex justify-center px-4">
 
           <div className="w-full max-w-[1100px] border border-[#BABABA] rounded-[16px] bg-white flex flex-col md:flex-row md:px-[40px] lg:px-[60px] py-[25px] md:py-[40px] gap-[20px]">
 
@@ -163,14 +163,15 @@ export default function ApproachSection() {
                 {/* ARROW */}
                 {i !== 0 && (
                   <div className="hidden md:block absolute left-[-20px] top-1/2 -translate-y-1/2">
-<Image
-  src="/arrow-step.png"
-  alt=""
-  width={16}
-  height={32}
-  style={{ width: "100%", height: "auto" }}
-  className="w-[16px] lg:w-[18px]"
-/>               </div>
+                    <Image
+                      src="/arrow-step.png"
+                      alt=""
+                      width={16}
+                      height={32}
+                      style={{ width: "100%", height: "auto" }}
+                      className="w-[16px] lg:w-[18px]"
+                    />
+                  </div>
                 )}
 
                 <h3 className="text-[16px] md:text-[20px] lg:text-[24px] font-semibold text-[#2E2E2E]">

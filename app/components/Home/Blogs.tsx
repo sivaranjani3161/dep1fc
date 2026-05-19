@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import { IMAGE_QUALITY } from "@/app/lib/image-config";
 import Link from "next/link";
 import blogsData from "@/app/data/blogs.json";
 import { IoIosArrowBack, IoIosArrowForward } from "react-icons/io";
@@ -104,6 +105,7 @@ export default function BlogSection() {
   alt=""
   fill
   sizes="(max-width: 768px) 100vw, 33vw"
+  quality={IMAGE_QUALITY}
   className="object-cover transition-all duration-500 group-hover:scale-105"
 />
                   </div>

@@ -2,19 +2,22 @@
   {
     "title": "Full Stack Web Development",
     "desc": "Master front-end and back-end development.",
-    "image": "/course1.png",
-    "tags": ["Development", "New"]
+    "image": "/course1.webp",
+    "tags": ["Development", "New"],
+    "slug": "full-stack-development"
   },
   {
     "title": "Testing Automation - CI & CD",
     "desc": "Master Testing Automation - CI & CD in just 2 months.",
-    "image": "/course2.png",
-    "tags": ["QA Engineering", "Trending"]
+    "image": "/course2.webp",
+    "tags": ["QA Engineering", "Trending"],
+    "slug": "qa-automation"
   },
   {
     "title": "Cloud Computing & DevOps Engineering",
     "desc": "Master Cloud Computing & DevOps Engineering in 5 months.",
-    "image": "/course3.png",
-    "tags": ["DevOps", "Popular"]
+    "image": "/course3.webp",
+    "tags": ["DevOps", "Popular"],
+    "slug": "dev-ops-mastery"
   }
 ]

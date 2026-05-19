@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useState, useEffect } from "react";
+import { FULL_WIDTH_SIZES, IMAGE_QUALITY } from "@/app/lib/image-config";
 
 const slides = [
   "/galcorousel1.png",
@@ -35,7 +36,9 @@ export default function Carousel() {
   src={slides[index]}
   alt="carousel"
   fill
-  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+  sizes={FULL_WIDTH_SIZES}
+  quality={IMAGE_QUALITY}
+  priority
   className="object-cover transition-all duration-500"
 />
 

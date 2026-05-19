@@ -3,6 +3,7 @@
 import Image from "next/image";
 import heroData from "@/app/data/hero.json";
 import Link from "next/link";
+import { IMAGE_QUALITY } from "@/app/lib/image-config";
 export default function Hero() {
   return (
     <section className="w-full bg-[#FDFDFD] pb-16 md:pb-20 overflow-hidden pt-[10px]">
@@ -14,12 +15,13 @@ pb-[80px] md:pb-[180px]
 min-h-[400px] md:min-h-[520px]
 flex items-center justify-center">          
   <Image
-  src="/hero-bg.png"
+  src="/hero-bg.webp"
   alt="bg"
   fill
   priority
   loading="eager"
-  sizes="100vw"
+  sizes="(max-width: 1280px) 100vw, 1180px"
+  quality={IMAGE_QUALITY}
   className="object-cover"
 />
 
@@ -85,10 +87,11 @@ flex items-center justify-center">
                 lg:w-[239px] lg:h-[270px]
                 border-[4px] lg:border-[5px] border-white rounded-[12px] shadow-lg overflow-hidden">
 <Image
-  src="/img1.png"
+  src="/img1.webp"
   alt=""
   fill
-  sizes="(max-width: 768px) 140px, (max-width: 1024px) 150px, 239px"
+  sizes="(max-width: 1024px) 150px, 480px"
+  quality={IMAGE_QUALITY}
   className="object-cover transition-transform duration-300 group-hover:scale-105 active:scale-105"
 />              </div>
 
@@ -99,10 +102,11 @@ flex items-center justify-center">
                 lg:w-[240px] lg:h-[270px]
                 border-[4px] lg:border-[5px] border-white rounded-[12px] shadow-lg overflow-hidden z-10">
 <Image
-  src="/hero2.png"
+  src="/hero2.webp"
   alt=""
   fill
-  sizes="(max-width: 768px) 140px, (max-width: 1024px) 150px, 240px"
+  sizes="(max-width: 1024px) 150px, 480px"
+  quality={IMAGE_QUALITY}
   className="object-cover transition-transform duration-300 group-hover:scale-105 active:scale-105"
 />              </div>
 
@@ -113,10 +117,11 @@ flex items-center justify-center">
                 lg:w-[239px] lg:h-[270px]
                 border-[4px] lg:border-[5px] border-white rounded-[12px] shadow-lg overflow-hidden z-20">
 <Image
-  src="/img3.png"
+  src="/img3.webp"
   alt=""
   fill
-  sizes="(max-width: 768px) 140px, (max-width: 1024px) 150px, 239px"
+  sizes="(max-width: 1024px) 150px, 480px"
+  quality={IMAGE_QUALITY}
   className="object-cover transition-transform duration-300 group-hover:scale-105 active:scale-105"
 />              </div>
 
@@ -127,10 +132,11 @@ flex items-center justify-center">
                 lg:w-[239px] lg:h-[270px]
                 border-[4px] lg:border-[5px] border-white rounded-[12px] shadow-lg overflow-hidden">
 <Image
-  src="/img4.png"
+  src="/img4.webp"
   alt=""
   fill
-  sizes="(max-width: 768px) 140px, (max-width: 1024px) 150px, 239px"
+  sizes="(max-width: 1024px) 150px, 480px"
+  quality={IMAGE_QUALITY}
   className="object-cover transition-transform duration-300 group-hover:scale-105 active:scale-105"
 />              </div>
 

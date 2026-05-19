@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { useEffect } from "react";
+import { IMAGE_QUALITY } from "@/app/lib/image-config";
 import partnersData from "@/app/data/partners.json";
 
 function PlaceholderLogo({ name }: { name: string }) {
@@ -86,6 +87,7 @@ export default function PartnersCarousel() {
                   alt={partner.name}
                   width={180}
                   height={115}
+                  quality={IMAGE_QUALITY}
                   className="w-full h-full object-contain p-2 sm:p-3"
                 />
               ) : (

@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import featuresData from "@/app/data/features.json";
+import { IMAGE_QUALITY } from "@/app/lib/image-config";
 
 type Feature = {
   title: string;
@@ -29,6 +30,7 @@ export default function WhyChooseUs() {
             alt="why"
             fill
             sizes="(max-width: 768px) 100vw, 480px"
+            quality={IMAGE_QUALITY}
             className="object-cover rounded-[12px]"
           />
         </div>
